@@ -1,0 +1,77 @@
+// prisma/schema.prisma
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           Int       @id @default(autoincrement())
+  googleId     String    @unique
+  email        String    @unique
+  name         String
+  picture      String?
+  accessToken  String?
+  refreshToken String?
+  createdAt    DateTime  @default(now())
+
+  corsi    Corso[]
+  fatture  Fattura[]
+  eventi   Evento[]
+}
+
+model Corso {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  commessa  String
+  cliente   String
+  nome      String
+  oreTot    Float
+  oreSv     Float    @default(0)
+  tariffa   Float
+  fatturato Float    @default(0)
+  stato     String   @default("aperto") // aperto | chiuso
+  note      String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user    User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  fatture Fattura[]
+  eventi  Evento[]
+}
+
+model Fattura {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  corsoId   Int
+  numero    String
+  data      String
+  importo   Float
+  stato     String   @default("in_attesa") // pagata | in_attesa | parziale
+  note      String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  corso Corso @relation(fields: [corsoId], references: [id], onDelete: Cascade)
+}
+
+model Evento {
+  id              Int      @id @default(autoincrement())
+  userId          Int
+  corsoId         Int
+  titolo          String
+  data            String
+  durata          Float    @default(2)
+  note            String?
+  googleEventId   String?  // ID evento su Google Calendar
+  syncedAt        DateTime?
+  createdAt       DateTime @default(now())
+
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  corso Corso @relation(fields: [corsoId], references: [id], onDelete: Cascade)
+}

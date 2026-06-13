@@ -1,0 +1,34 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { font-family: ui-sans-serif, system-ui, -apple-system, sans-serif; }
+  body { @apply bg-gray-950 text-gray-100 antialiased; }
+}
+
+@layer components {
+  .card { @apply bg-gray-900 border border-gray-800 rounded-2xl overflow-hidden; }
+  .card-header { @apply px-5 py-4 border-b border-gray-800 flex items-center justify-between gap-3; }
+  .card-body { @apply p-5; }
+  .btn { @apply inline-flex items-center gap-2 px-3 py-2 rounded-xl border border-gray-700 bg-gray-800 text-sm text-gray-200 hover:bg-gray-700 transition-colors cursor-pointer; }
+  .btn-primary { @apply btn border-blue-700 bg-blue-900/60 text-blue-200 hover:bg-blue-800/70; }
+  .btn-danger { @apply btn border-red-800 bg-red-900/40 text-red-300 hover:bg-red-800/50; }
+  .input { @apply w-full rounded-xl border border-gray-700 bg-gray-800 text-gray-100 px-3 py-2 text-sm focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500/30; }
+  .label { @apply block text-xs text-gray-400 mb-1.5; }
+  .badge { @apply text-xs px-2 py-0.5 rounded-full; }
+  .badge-open { @apply badge bg-emerald-900/50 text-emerald-300 border border-emerald-800; }
+  .badge-closed { @apply badge bg-gray-800 text-gray-400 border border-gray-700; }
+  .badge-paid { @apply badge bg-emerald-900/50 text-emerald-300 border border-emerald-800; }
+  .badge-pending { @apply badge bg-amber-900/40 text-amber-300 border border-amber-800; }
+  .badge-partial { @apply badge bg-blue-900/40 text-blue-300 border border-blue-800; }
+  .kpi-card { @apply bg-gray-800/60 rounded-xl p-4 border border-gray-700/50; }
+  .progress-track { @apply h-1.5 bg-gray-800 rounded-full overflow-hidden; }
+  .progress-fill { @apply h-full rounded-full transition-all duration-500; }
+  .nav-item { @apply flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm text-gray-400 hover:text-gray-100 hover:bg-gray-800 transition-colors cursor-pointer w-full text-left; }
+  .nav-item.active { @apply text-blue-300 bg-blue-950/60 border border-blue-900/50; }
+  th { @apply px-4 py-3 text-left text-xs font-medium text-gray-400 border-b border-gray-800 bg-gray-900/80; }
+  td { @apply px-4 py-3 text-sm border-b border-gray-800/50; }
+  tr:hover td { @apply bg-gray-800/30; }
+  tr:last-child td { @apply border-b-0; }
+}

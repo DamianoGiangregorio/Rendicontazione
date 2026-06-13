@@ -1,0 +1,5 @@
+node_modules
+prisma/*.db
+prisma/sessions.db
+.env
+npm-debug.log
